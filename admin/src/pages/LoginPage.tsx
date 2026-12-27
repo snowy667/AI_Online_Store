@@ -10,7 +10,8 @@ export function LoginPage() {
   const { user, login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const from = (location.state as { from?: string } | null)?.from ?? "/products";
+  const explicitFrom = (location.state as { from?: string } | null)?.from;
+  const from = explicitFrom ?? (user?.role === "SUPPORT" ? "/orders" : "/products");
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -33,8 +34,11 @@ export function LoginPage() {
 
     setSubmitting(true);
     try {
-      await login(username.trim(), password);
-      navigate(from, { replace: true });
+      const loggedIn = await login(username.trim(), password);
+      navigate(
+        explicitFrom ?? (loggedIn.role === "SUPPORT" ? "/orders" : "/products"),
+        { replace: true },
+      );
     } catch (cause) {
       setError(errorMessage(cause));
     } finally {

@@ -36,7 +36,11 @@ export function AdminLayout() {
         </NavLink>
         <div className="sidebar-caption">OPERATIONS // 经营导航</div>
         <nav className="admin-nav" aria-label="后台主导航">
-          {navigation.map((item) => {
+          {navigation
+            .filter((item) =>
+              user?.role === "SUPPORT" ? ["/orders", "/after-sales"].includes(item.to) : true,
+            )
+            .map((item) => {
             const Icon = item.icon;
             return (
               <NavLink
