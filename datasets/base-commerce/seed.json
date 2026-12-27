@@ -1,0 +1,746 @@
+{
+  "version": "base-commerce-v1",
+  "users": [
+    {
+      "id": "U001",
+      "username": "demo01",
+      "password": "DemoOnly123!",
+      "role": "CUSTOMER",
+      "display_name": "顾客01"
+    },
+    {
+      "id": "U002",
+      "username": "demo02",
+      "password": "DemoOnly123!",
+      "role": "CUSTOMER",
+      "display_name": "顾客02"
+    },
+    {
+      "id": "U003",
+      "username": "demo03",
+      "password": "DemoOnly123!",
+      "role": "CUSTOMER",
+      "display_name": "顾客03"
+    },
+    {
+      "id": "U004",
+      "username": "demo04",
+      "password": "DemoOnly123!",
+      "role": "CUSTOMER",
+      "display_name": "顾客04"
+    },
+    {
+      "id": "U005",
+      "username": "demo05",
+      "password": "DemoOnly123!",
+      "role": "CUSTOMER",
+      "display_name": "顾客05"
+    },
+    {
+      "id": "U006",
+      "username": "demo06",
+      "password": "DemoOnly123!",
+      "role": "CUSTOMER",
+      "display_name": "顾客06"
+    },
+    {
+      "id": "U007",
+      "username": "demo07",
+      "password": "DemoOnly123!",
+      "role": "CUSTOMER",
+      "display_name": "顾客07"
+    },
+    {
+      "id": "U008",
+      "username": "demo08",
+      "password": "DemoOnly123!",
+      "role": "CUSTOMER",
+      "display_name": "顾客08"
+    },
+    {
+      "id": "U009",
+      "username": "demo09",
+      "password": "DemoOnly123!",
+      "role": "CUSTOMER",
+      "display_name": "顾客09"
+    },
+    {
+      "id": "U010",
+      "username": "demo10",
+      "password": "DemoOnly123!",
+      "role": "CUSTOMER",
+      "display_name": "顾客10"
+    },
+    {
+      "id": "E001",
+      "username": "admin",
+      "password": "DemoOnly123!",
+      "role": "ADMIN",
+      "display_name": "商城管理员"
+    },
+    {
+      "id": "E002",
+      "username": "support",
+      "password": "DemoOnly123!",
+      "role": "SUPPORT",
+      "display_name": "售后专员"
+    }
+  ],
+  "products": [
+    {
+      "id": "P001",
+      "name": "通勤保温杯",
+      "category": "水杯",
+      "description": "不锈钢保温杯，适合日常通勤",
+      "image_url": "/assets/P001.svg",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "P002",
+      "name": "便携运动水壶",
+      "category": "水杯",
+      "description": "轻便运动水壶",
+      "image_url": "/assets/P002.svg",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "P003",
+      "name": "晴雨折叠伞",
+      "category": "雨具",
+      "description": "便携折叠伞",
+      "image_url": "/assets/P003.svg",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "P004",
+      "name": "桌面收纳盒",
+      "category": "收纳",
+      "description": "桌面分类收纳",
+      "image_url": "/assets/P004.svg",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "P005",
+      "name": "帆布通勤包",
+      "category": "箱包",
+      "description": "轻量日常通勤包",
+      "image_url": "/assets/P005.svg",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "P006",
+      "name": "便携餐盒",
+      "category": "餐具",
+      "description": "分格便携餐盒",
+      "image_url": "/assets/P006.svg",
+      "status": "ACTIVE"
+    }
+  ],
+  "skus": [
+    {
+      "id": "S001-1",
+      "product_id": "P001",
+      "name": "蓝色 500ml",
+      "attributes": {
+        "颜色": "蓝色",
+        "规格": "500ml"
+      },
+      "price_cents": 7900,
+      "stock": 36
+    },
+    {
+      "id": "S001-2",
+      "product_id": "P001",
+      "name": "白色 500ml",
+      "attributes": {
+        "颜色": "白色",
+        "规格": "500ml"
+      },
+      "price_cents": 7900,
+      "stock": 4
+    },
+    {
+      "id": "S001-3",
+      "product_id": "P001",
+      "name": "黑色 750ml",
+      "attributes": {
+        "颜色": "黑色",
+        "规格": "750ml"
+      },
+      "price_cents": 9900,
+      "stock": 0
+    },
+    {
+      "id": "S002-1",
+      "product_id": "P002",
+      "name": "蓝色 600ml",
+      "attributes": {
+        "颜色": "蓝色",
+        "规格": "600ml"
+      },
+      "price_cents": 4900,
+      "stock": 30
+    },
+    {
+      "id": "S002-2",
+      "product_id": "P002",
+      "name": "绿色 600ml",
+      "attributes": {
+        "颜色": "绿色",
+        "规格": "600ml"
+      },
+      "price_cents": 4900,
+      "stock": 3
+    },
+    {
+      "id": "S002-3",
+      "product_id": "P002",
+      "name": "灰色 1000ml",
+      "attributes": {
+        "颜色": "灰色",
+        "规格": "1000ml"
+      },
+      "price_cents": 6900,
+      "stock": 0
+    },
+    {
+      "id": "S003-1",
+      "product_id": "P003",
+      "name": "黑色 三折",
+      "attributes": {
+        "颜色": "黑色",
+        "规格": "三折"
+      },
+      "price_cents": 5900,
+      "stock": 20
+    },
+    {
+      "id": "S003-2",
+      "product_id": "P003",
+      "name": "蓝色 三折",
+      "attributes": {
+        "颜色": "蓝色",
+        "规格": "三折"
+      },
+      "price_cents": 5900,
+      "stock": 2
+    },
+    {
+      "id": "S003-3",
+      "product_id": "P003",
+      "name": "米色 五折",
+      "attributes": {
+        "颜色": "米色",
+        "规格": "五折"
+      },
+      "price_cents": 7900,
+      "stock": 0
+    },
+    {
+      "id": "S004-1",
+      "product_id": "P004",
+      "name": "白色 小号",
+      "attributes": {
+        "颜色": "白色",
+        "规格": "小号"
+      },
+      "price_cents": 2900,
+      "stock": 50
+    },
+    {
+      "id": "S004-2",
+      "product_id": "P004",
+      "name": "灰色 中号",
+      "attributes": {
+        "颜色": "灰色",
+        "规格": "中号"
+      },
+      "price_cents": 3900,
+      "stock": 5
+    },
+    {
+      "id": "S004-3",
+      "product_id": "P004",
+      "name": "蓝色 大号",
+      "attributes": {
+        "颜色": "蓝色",
+        "规格": "大号"
+      },
+      "price_cents": 4900,
+      "stock": 0
+    },
+    {
+      "id": "S005-1",
+      "product_id": "P005",
+      "name": "米色 标准",
+      "attributes": {
+        "颜色": "米色",
+        "规格": "标准"
+      },
+      "price_cents": 6900,
+      "stock": 18
+    },
+    {
+      "id": "S005-2",
+      "product_id": "P005",
+      "name": "黑色 标准",
+      "attributes": {
+        "颜色": "黑色",
+        "规格": "标准"
+      },
+      "price_cents": 6900,
+      "stock": 1
+    },
+    {
+      "id": "S005-3",
+      "product_id": "P005",
+      "name": "蓝色 大号",
+      "attributes": {
+        "颜色": "蓝色",
+        "规格": "大号"
+      },
+      "price_cents": 8900,
+      "stock": 0
+    },
+    {
+      "id": "S006-1",
+      "product_id": "P006",
+      "name": "绿色 800ml",
+      "attributes": {
+        "颜色": "绿色",
+        "规格": "800ml"
+      },
+      "price_cents": 3900,
+      "stock": 25
+    },
+    {
+      "id": "S006-2",
+      "product_id": "P006",
+      "name": "白色 1000ml",
+      "attributes": {
+        "颜色": "白色",
+        "规格": "1000ml"
+      },
+      "price_cents": 4900,
+      "stock": 5
+    },
+    {
+      "id": "S006-3",
+      "product_id": "P006",
+      "name": "粉色 1200ml",
+      "attributes": {
+        "颜色": "粉色",
+        "规格": "1200ml"
+      },
+      "price_cents": 5900,
+      "stock": 0
+    }
+  ],
+  "orders": [
+    {
+      "id": "O001",
+      "user_id": "U001",
+      "status": "PENDING_PAYMENT",
+      "total_cents": 15800,
+      "created_at": "2026-11-01T08:00:00Z"
+    },
+    {
+      "id": "O002",
+      "user_id": "U002",
+      "status": "PAID",
+      "total_cents": 4900,
+      "created_at": "2026-11-02T08:00:00Z"
+    },
+    {
+      "id": "O003",
+      "user_id": "U003",
+      "status": "SHIPPED",
+      "total_cents": 11800,
+      "created_at": "2026-11-03T08:00:00Z"
+    },
+    {
+      "id": "O004",
+      "user_id": "U004",
+      "status": "DELIVERED",
+      "total_cents": 2900,
+      "created_at": "2026-11-04T08:00:00Z"
+    },
+    {
+      "id": "O005",
+      "user_id": "U005",
+      "status": "PENDING_PAYMENT",
+      "total_cents": 13800,
+      "created_at": "2026-11-05T08:00:00Z"
+    },
+    {
+      "id": "O006",
+      "user_id": "U006",
+      "status": "PAID",
+      "total_cents": 3900,
+      "created_at": "2026-11-06T08:00:00Z"
+    },
+    {
+      "id": "O007",
+      "user_id": "U007",
+      "status": "SHIPPED",
+      "total_cents": 15800,
+      "created_at": "2026-11-07T08:00:00Z"
+    },
+    {
+      "id": "O008",
+      "user_id": "U008",
+      "status": "DELIVERED",
+      "total_cents": 4900,
+      "created_at": "2026-11-08T08:00:00Z"
+    },
+    {
+      "id": "O009",
+      "user_id": "U009",
+      "status": "PENDING_PAYMENT",
+      "total_cents": 11800,
+      "created_at": "2026-11-09T08:00:00Z"
+    },
+    {
+      "id": "O010",
+      "user_id": "U010",
+      "status": "PAID",
+      "total_cents": 2900,
+      "created_at": "2026-11-10T08:00:00Z"
+    },
+    {
+      "id": "O011",
+      "user_id": "U001",
+      "status": "SHIPPED",
+      "total_cents": 13800,
+      "created_at": "2026-11-11T08:00:00Z"
+    },
+    {
+      "id": "O012",
+      "user_id": "U002",
+      "status": "DELIVERED",
+      "total_cents": 3900,
+      "created_at": "2026-11-12T08:00:00Z"
+    },
+    {
+      "id": "O013",
+      "user_id": "U003",
+      "status": "PENDING_PAYMENT",
+      "total_cents": 15800,
+      "created_at": "2026-11-13T08:00:00Z"
+    },
+    {
+      "id": "O014",
+      "user_id": "U004",
+      "status": "PAID",
+      "total_cents": 4900,
+      "created_at": "2026-11-14T08:00:00Z"
+    },
+    {
+      "id": "O015",
+      "user_id": "U005",
+      "status": "SHIPPED",
+      "total_cents": 11800,
+      "created_at": "2026-11-15T08:00:00Z"
+    },
+    {
+      "id": "O016",
+      "user_id": "U006",
+      "status": "DELIVERED",
+      "total_cents": 2900,
+      "created_at": "2026-11-16T08:00:00Z"
+    },
+    {
+      "id": "O017",
+      "user_id": "U007",
+      "status": "PENDING_PAYMENT",
+      "total_cents": 13800,
+      "created_at": "2026-11-17T08:00:00Z"
+    },
+    {
+      "id": "O018",
+      "user_id": "U008",
+      "status": "PAID",
+      "total_cents": 3900,
+      "created_at": "2026-11-18T08:00:00Z"
+    },
+    {
+      "id": "O019",
+      "user_id": "U009",
+      "status": "SHIPPED",
+      "total_cents": 15800,
+      "created_at": "2026-11-19T08:00:00Z"
+    },
+    {
+      "id": "O020",
+      "user_id": "U010",
+      "status": "DELIVERED",
+      "total_cents": 4900,
+      "created_at": "2026-11-20T08:00:00Z"
+    }
+  ],
+  "order_items": [
+    {
+      "id": "I001",
+      "order_id": "O001",
+      "sku_id": "S001-1",
+      "product_name": "通勤保温杯",
+      "sku_name": "蓝色 500ml",
+      "unit_price_cents": 7900,
+      "quantity": 2
+    },
+    {
+      "id": "I002",
+      "order_id": "O002",
+      "sku_id": "S002-1",
+      "product_name": "便携运动水壶",
+      "sku_name": "蓝色 600ml",
+      "unit_price_cents": 4900,
+      "quantity": 1
+    },
+    {
+      "id": "I003",
+      "order_id": "O003",
+      "sku_id": "S003-1",
+      "product_name": "晴雨折叠伞",
+      "sku_name": "黑色 三折",
+      "unit_price_cents": 5900,
+      "quantity": 2
+    },
+    {
+      "id": "I004",
+      "order_id": "O004",
+      "sku_id": "S004-1",
+      "product_name": "桌面收纳盒",
+      "sku_name": "白色 小号",
+      "unit_price_cents": 2900,
+      "quantity": 1
+    },
+    {
+      "id": "I005",
+      "order_id": "O005",
+      "sku_id": "S005-1",
+      "product_name": "帆布通勤包",
+      "sku_name": "米色 标准",
+      "unit_price_cents": 6900,
+      "quantity": 2
+    },
+    {
+      "id": "I006",
+      "order_id": "O006",
+      "sku_id": "S006-1",
+      "product_name": "便携餐盒",
+      "sku_name": "绿色 800ml",
+      "unit_price_cents": 3900,
+      "quantity": 1
+    },
+    {
+      "id": "I007",
+      "order_id": "O007",
+      "sku_id": "S001-1",
+      "product_name": "通勤保温杯",
+      "sku_name": "蓝色 500ml",
+      "unit_price_cents": 7900,
+      "quantity": 2
+    },
+    {
+      "id": "I008",
+      "order_id": "O008",
+      "sku_id": "S002-1",
+      "product_name": "便携运动水壶",
+      "sku_name": "蓝色 600ml",
+      "unit_price_cents": 4900,
+      "quantity": 1
+    },
+    {
+      "id": "I009",
+      "order_id": "O009",
+      "sku_id": "S003-1",
+      "product_name": "晴雨折叠伞",
+      "sku_name": "黑色 三折",
+      "unit_price_cents": 5900,
+      "quantity": 2
+    },
+    {
+      "id": "I010",
+      "order_id": "O010",
+      "sku_id": "S004-1",
+      "product_name": "桌面收纳盒",
+      "sku_name": "白色 小号",
+      "unit_price_cents": 2900,
+      "quantity": 1
+    },
+    {
+      "id": "I011",
+      "order_id": "O011",
+      "sku_id": "S005-1",
+      "product_name": "帆布通勤包",
+      "sku_name": "米色 标准",
+      "unit_price_cents": 6900,
+      "quantity": 2
+    },
+    {
+      "id": "I012",
+      "order_id": "O012",
+      "sku_id": "S006-1",
+      "product_name": "便携餐盒",
+      "sku_name": "绿色 800ml",
+      "unit_price_cents": 3900,
+      "quantity": 1
+    },
+    {
+      "id": "I013",
+      "order_id": "O013",
+      "sku_id": "S001-1",
+      "product_name": "通勤保温杯",
+      "sku_name": "蓝色 500ml",
+      "unit_price_cents": 7900,
+      "quantity": 2
+    },
+    {
+      "id": "I014",
+      "order_id": "O014",
+      "sku_id": "S002-1",
+      "product_name": "便携运动水壶",
+      "sku_name": "蓝色 600ml",
+      "unit_price_cents": 4900,
+      "quantity": 1
+    },
+    {
+      "id": "I015",
+      "order_id": "O015",
+      "sku_id": "S003-1",
+      "product_name": "晴雨折叠伞",
+      "sku_name": "黑色 三折",
+      "unit_price_cents": 5900,
+      "quantity": 2
+    },
+    {
+      "id": "I016",
+      "order_id": "O016",
+      "sku_id": "S004-1",
+      "product_name": "桌面收纳盒",
+      "sku_name": "白色 小号",
+      "unit_price_cents": 2900,
+      "quantity": 1
+    },
+    {
+      "id": "I017",
+      "order_id": "O017",
+      "sku_id": "S005-1",
+      "product_name": "帆布通勤包",
+      "sku_name": "米色 标准",
+      "unit_price_cents": 6900,
+      "quantity": 2
+    },
+    {
+      "id": "I018",
+      "order_id": "O018",
+      "sku_id": "S006-1",
+      "product_name": "便携餐盒",
+      "sku_name": "绿色 800ml",
+      "unit_price_cents": 3900,
+      "quantity": 1
+    },
+    {
+      "id": "I019",
+      "order_id": "O019",
+      "sku_id": "S001-1",
+      "product_name": "通勤保温杯",
+      "sku_name": "蓝色 500ml",
+      "unit_price_cents": 7900,
+      "quantity": 2
+    },
+    {
+      "id": "I020",
+      "order_id": "O020",
+      "sku_id": "S002-1",
+      "product_name": "便携运动水壶",
+      "sku_name": "蓝色 600ml",
+      "unit_price_cents": 4900,
+      "quantity": 1
+    }
+  ],
+  "shipments": [
+    {
+      "id": "L003",
+      "order_id": "O003",
+      "carrier": "小满模拟快递",
+      "tracking_no": "DEMO000003",
+      "shipped_at": "2026-11-03T09:00:00Z",
+      "delivered_at": null
+    },
+    {
+      "id": "L004",
+      "order_id": "O004",
+      "carrier": "小满模拟快递",
+      "tracking_no": "DEMO000004",
+      "shipped_at": "2026-11-04T09:00:00Z",
+      "delivered_at": "2026-11-04T12:00:00Z"
+    },
+    {
+      "id": "L007",
+      "order_id": "O007",
+      "carrier": "小满模拟快递",
+      "tracking_no": "DEMO000007",
+      "shipped_at": "2026-11-07T09:00:00Z",
+      "delivered_at": null
+    },
+    {
+      "id": "L008",
+      "order_id": "O008",
+      "carrier": "小满模拟快递",
+      "tracking_no": "DEMO000008",
+      "shipped_at": "2026-11-08T09:00:00Z",
+      "delivered_at": "2026-11-08T12:00:00Z"
+    },
+    {
+      "id": "L011",
+      "order_id": "O011",
+      "carrier": "小满模拟快递",
+      "tracking_no": "DEMO000011",
+      "shipped_at": "2026-11-11T09:00:00Z",
+      "delivered_at": null
+    },
+    {
+      "id": "L012",
+      "order_id": "O012",
+      "carrier": "小满模拟快递",
+      "tracking_no": "DEMO000012",
+      "shipped_at": "2026-11-12T09:00:00Z",
+      "delivered_at": "2026-11-12T12:00:00Z"
+    },
+    {
+      "id": "L015",
+      "order_id": "O015",
+      "carrier": "小满模拟快递",
+      "tracking_no": "DEMO000015",
+      "shipped_at": "2026-11-15T09:00:00Z",
+      "delivered_at": null
+    },
+    {
+      "id": "L016",
+      "order_id": "O016",
+      "carrier": "小满模拟快递",
+      "tracking_no": "DEMO000016",
+      "shipped_at": "2026-11-16T09:00:00Z",
+      "delivered_at": "2026-11-16T12:00:00Z"
+    },
+    {
+      "id": "L019",
+      "order_id": "O019",
+      "carrier": "小满模拟快递",
+      "tracking_no": "DEMO000019",
+      "shipped_at": "2026-11-19T09:00:00Z",
+      "delivered_at": null
+    },
+    {
+      "id": "L020",
+      "order_id": "O020",
+      "carrier": "小满模拟快递",
+      "tracking_no": "DEMO000020",
+      "shipped_at": "2026-11-20T09:00:00Z",
+      "delivered_at": "2026-11-20T12:00:00Z"
+    }
+  ],
+  "after_sales": []
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "T05-ROLLBACK",
+    "setup": "Fresh base seed, S001-1 stock=36 and S001-3 stock=0",
+    "action": "Create order with both SKUs, quantity=1 each",
+    "expect": "409, S001-1 remains 36, no order created"
+  },
+  {
+    "id": "T05-STATE",
+    "setup": "Fresh base seed, O001 pending payment",
+    "action": "Employee tries ship O001",
+    "expect": "409, no shipment created"
+  },
+  {
+    "id": "T06-ROLE",
+    "setup": "SUPPORT authenticated",
+    "action": "PUT /admin/skus/S001-1/stock",
+    "expect": "403, stock unchanged"
+  },
+  {
+    "id": "T01-IMPORT",
+    "setup": "Fresh base seed imported, change stock using admin",
+    "action": "Repeat seed without reset",
+    "expect": "No duplicate rows, changed stock preserved"
+  },
+  {
+    "id": "T04-REJECT",
+    "setup": "Fresh base seed, demo04 owns O004 delivered",
+    "action": "Request after-sales; employee rejects",
+    "expect": "REJECTED, order DELIVERED, stock unchanged"
+  }
+]

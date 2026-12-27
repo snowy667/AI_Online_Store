@@ -1,0 +1,16 @@
+.git
+.gitignore
+.env
+.env.*
+.venv
+node_modules
+**/node_modules
+**/dist
+playwright-report
+test-results
+.agent-work
+__pycache__
+**/__pycache__
+*.pyc
+.pytest_cache
+coverage
