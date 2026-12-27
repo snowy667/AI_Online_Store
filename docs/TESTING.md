@@ -58,3 +58,18 @@ docker compose exec backend pytest -q
 - 依赖锁与容器 `pip freeze` 对比一致（运行时与测试依赖）。
 
 尚未执行：双端页面与浏览器 E2E 验收（前端业务页面将在下一阶段实现）。
+
+### 阶段 3–8：双端页面、联调与最终验收（2026-12-27）
+
+实际执行：
+
+- `storefront` 与 `admin` 分别通过 `npm run build`（TypeScript 检查 + Vite 构建）；容器由 Node 22 多阶段构建，Nginx 提供静态资源与 `/api/` 代理。
+- 真实 Chrome 走查并截图：消费者端桌面 1440px、移动 390px；管理端登录、商品、库存、订单与售后页面均正常，无浏览器控制台错误。
+- 最终在**确认属于本项目的命名卷**上执行 `docker compose down -v` 后 `docker compose up -d --build`，四服务全部 healthy，PostgreSQL 无宿主发布端口。
+- 全新卷上：首次种子导入成功、重复导入 `SKIPPED`；`validate_dataset.py` PASS；`smoke.py --confirm-test-db` PASS；缺少确认参数的 `--reset` 返回退出码 2 且不改数据。
+- `docker compose exec -T backend pytest -q --disable-warnings`：**38 passed**。
+- `cd e2e && npm test`（Playwright 1.66.1，系统 Chrome 159）：**11 passed (1.1m)**。
+- `npm run screenshots` 从干净基础种子生成 9 张截图证据至 `docs/screenshots/`，无页面错误。
+- 追踪文件检查：`.env`、`node_modules`、`dist`、Playwright 报告/结果目录均未入 Git。
+
+完整结果、场景追踪与未执行项见 [最终验收与测试报告](TEST_REPORT.md)。

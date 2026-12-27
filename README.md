@@ -9,6 +9,7 @@
 ```bash
 # 1. 准备本地环境（.env 已被 .gitignore 忽略，禁止提交）
 cp .env.example .env
+# Windows PowerShell 可用：Copy-Item .env.example .env
 # 编辑 .env，替换数据库密码与 JWT_SECRET；其余本地默认值可按需调整
 
 # 2. 构建并启动 storefront / admin / backend / db 四服务
@@ -50,9 +51,29 @@ docker compose exec -e APP_ENV=demo backend python -m app.seed \
 docker compose down -v
 docker compose up -d --build
 docker compose exec backend python -m app.seed --dataset /app/datasets/base-commerce
+
+# 浏览器 E2E 验收（宿主机需安装 Chrome；每个用例会重置隔离的本地演示种子）
+cd e2e
+npm ci
+npm test
+
+cd ..
+# 从干净种子重新生成界面截图证据（写入 docs/screenshots/）
+docker compose exec backend python -m app.seed \
+  --dataset /app/datasets/base-commerce --reset --confirm-demo-reset
+cd e2e
+npm run screenshots
 ```
 
 > `smoke.py` 依赖刚导入的基础种子（如 `S001-1` 初始库存 36），执行后会改变数据库。再次运行前必须重置到全新基础种子状态。`seed --reset` 仅允许 `APP_ENV=demo/test` 且带 `--confirm-demo-reset`；不会删除未知数据库或执行 DROP。
+
+> Playwright 验收使用本机 Chrome 通道，需要先保持 Compose 四服务运行；测试辅助代码只会对本项目 `xiaoman-commerce` 的本地演示卷执行 `seed --reset --confirm-demo-reset`，禁止将其指向真实或个人数据库。
+
+## 界面预览
+
+![消费者端白银金首页](docs/screenshots/storefront-home.jpg)
+
+![管理端商品管理](docs/screenshots/admin-products.jpg)
 
 ## 文档
 
@@ -60,6 +81,7 @@ docker compose exec backend python -m app.seed --dataset /app/datasets/base-comm
 - [架构与运行拓扑](docs/ARCHITECTURE.md)
 - [有效契约与错误码](docs/CONTRACTS.md)
 - [测试与验收](docs/TESTING.md)
+- [最终验收与测试报告](docs/TEST_REPORT.md)
 - [OpenAPI 事实源](contracts/api.openapi.json)
 - [工程规范](AGENTS.md)
 
