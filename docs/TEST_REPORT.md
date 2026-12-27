@@ -34,7 +34,7 @@
 | 重置守卫 | `... --reset`（无确认参数） | 输出 `REFUSED: 重置必须同时提供 --confirm-demo-reset。`，退出码 2，数据未修改 |
 | 恢复全新种子 | `... --reset --confirm-demo-reset`，`APP_ENV=demo` | `IMPORTED: base-commerce-v1(...)` |
 | 后端自动化测试 | `docker compose exec -T backend pytest -q --disable-warnings` | **38 passed in 5.61s** |
-| 浏览器端到端验收 | `cd e2e && npm test`，Playwright 1.66.1 | **11 passed (1.1m)** |
+| 浏览器端到端验收 | `cd e2e && npm test`，Playwright 1.66.1 | 首版空卷验收 11 passed；登录过期 UX 修复后全量复跑 **12 passed (1.2m)** |
 | 截图证据 | `npm run screenshots`（干净基础种子） | `docs/screenshots/` 生成 9 张 JPG，无页面错误 |
 | 交付卫生 | `git ls-files` 检查 | `.env`、`node_modules/`、`dist/`、`playwright-report/`、`test-results/`、`.agent-work/` 均未跟踪 |
 
@@ -56,7 +56,7 @@
 | `tests/test_security_and_acceptance_scenarios.py` | 6 | 统一 404/405/422、CORS allowlist、请求体 1MiB 上限、角色矩阵，以及补充场景 T05-ROLLBACK、T05-STATE、T06-ROLE、T01-IMPORT、T04-REJECT |
 | **合计** | **38** | 全部通过 |
 
-## 4. 浏览器 E2E 验收（11 项）
+## 4. 浏览器 E2E 验收（12 项）
 
 运行位置：宿主机 `e2e/`，通过真实 Nginx 前端访问 `/api/` 代理到后端；每条用例开始前重置隔离的本地演示种子，单 worker 顺序执行。
 
@@ -73,6 +73,7 @@
 | 登录隔离与退出 | 消费者账号无法登录经营终端、员工账号无法登录消费者端；未登录访问受保护路由回跳原页面；退出清理内存身份并回到登录页 |
 | 消费者 360px | 无水平溢出、商品网格 2 列、键盘 Tab 焦点可见、移动菜单开合、详情与购物车在 360px 下可用 |
 | 管理端 1280px | 左侧导航宽约 232px（规范约 220px）、登录/商品/库存/订单/售后五页无页面水平溢出且可导航 |
+| 登录过期回归 | 模拟确认收货时令牌过期返回 401：不产生部分写入；清除内存身份后登录页显示“登录已过期”，重新登录回到原订单 `O011`，再次确认收货成功并持久化为 DELIVERED |
 
 ### 4.1 验收原始证据摘要
 
@@ -83,7 +84,7 @@ PASS: base seed counts, IDs, foreign keys, order amounts, statuses, stock, asset
 PASS: catalog, auth, cart, order, state guards, cross-user isolation, shipping, after-sales, stock, cancellation
 REFUSED: 重置必须同时提供 --confirm-demo-reset。
 38 passed in 5.61s
-11 passed (1.1m)
+12 passed (1.2m)
 ```
 
 ## 5. 需求验收追踪
@@ -96,7 +97,7 @@ REFUSED: 重置必须同时提供 --confirm-demo-reset。
 | T04 发货、收货、售后批准/拒绝 | `test_fulfillment.py`、`test_after_sales.py`；E2E 核心闭环（批准）与售后拒绝场景 |
 | T05 缺货、非法数量、取消、非法状态 | `test_orders.py`、`test_after_sales.py`、`test_security_and_acceptance_scenarios.py`；E2E 409 库存冲突与取消恢复一次 |
 | T06 跨用户、角色越权 | 后端权限/归属测试（404/403 且数据不变）；E2E 登录入口隔离、SUPPORT 导航与权限边界、他人订单 404 由后端验证 |
-| T07 双端页面、运行与交付 | 两个独立 SPA、后端与 Compose 跑通；Playwright 11 项 + 360px/1280px 无溢出/可操作；依赖锁、迁移、种子、README、AGENTS、产品/架构/契约/测试文档与截图证据齐全 |
+| T07 双端页面、运行与交付 | 两个独立 SPA、后端与 Compose 跑通；Playwright 12 项 + 360px/1280px 无溢出/可操作；依赖锁、迁移、种子、README、AGENTS、产品/架构/契约/测试文档与截图证据齐全 |
 
 ## 6. 页面截图证据
 
@@ -122,6 +123,7 @@ REFUSED: 重置必须同时提供 --confirm-demo-reset。
 2. 创建 SKU 的初始库存流水引用尚未 flush 的 SKU 行；显式 flush 后流水与 SKU 同事务生效。
 3. 发货后已加载的订单响应关系缓存仍为 `shipment: null`；通过关系赋值使响应和跨端详情可见新物流。
 4. SUPPORT 原本可在管理端看到 ADMIN 导航并进入商品/库存页面；已改为角色化导航、SUPPORT 登录默认进入订单履约、直接访问 ADMIN 页面展示无权限说明，后端 403 仍保留。
+5. 登录令牌过期（默认 30 分钟）后，确认收货等操作会按安全规则返回 401 并退出到登录页，但原先没有说明原因；已改为在登录页明确显示“登录已过期，请重新登录后继续。”、重新登录自动回到原订单，并新增 E2E 回归用例。过期请求不会写入订单状态；如本地演示需要更长有效期，可通过 `.env` 的 `ACCESS_TOKEN_EXPIRE_MINUTES` 调整后重建 backend，默认值保持 30 分钟。
 
 ## 8. 未执行项与已知限制
 

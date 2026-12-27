@@ -1042,6 +1042,10 @@ a {
   line-height: 1.8;
 }
 
+.login-card > .notice {
+  margin-bottom: 16px;
+}
+
 .demo-credentials {
   display: flex;
   margin-top: 22px;

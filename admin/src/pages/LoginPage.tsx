@@ -4,10 +4,10 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { errorMessage } from "../api/client";
 import { useAuth } from "../auth/AuthContext";
 import { Backdrop, BrandMark } from "../components/Backdrop";
-import { Button, Field } from "../components/ui";
+import { Button, Field, InlineNotice } from "../components/ui";
 
 export function LoginPage() {
-  const { user, login } = useAuth();
+  const { user, login, sessionNotice, clearSessionNotice } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const explicitFrom = (location.state as { from?: string } | null)?.from;
@@ -51,6 +51,7 @@ export function LoginPage() {
     setPassword("DemoOnly123!");
     setError("");
     setFieldErrors({});
+    clearSessionNotice();
   }
 
   return (
@@ -114,6 +115,9 @@ export function LoginPage() {
             <p className="login-card__lead">
               仅限管理员与售后专员。消费者账号无法登录经营终端。
             </p>
+            {sessionNotice && !error ? (
+              <InlineNotice tone="warning">{sessionNotice}</InlineNotice>
+            ) : null}
             <form onSubmit={handleSubmit} noValidate>
               <Field label="员工账号" htmlFor="admin-username" required error={fieldErrors.username}>
                 <div className="input-shell">
@@ -123,7 +127,10 @@ export function LoginPage() {
                     name="username"
                     className="input input--with-icon"
                     value={username}
-                    onChange={(event) => setUsername(event.target.value)}
+                    onChange={(event) => {
+                      setUsername(event.target.value);
+                      if (sessionNotice) clearSessionNotice();
+                    }}
                     autoComplete="username"
                     placeholder="如 admin / support"
                     disabled={submitting}
@@ -140,7 +147,10 @@ export function LoginPage() {
                     type={showPassword ? "text" : "password"}
                     className="input input--with-icon input--with-action"
                     value={password}
-                    onChange={(event) => setPassword(event.target.value)}
+                    onChange={(event) => {
+                      setPassword(event.target.value);
+                      if (sessionNotice) clearSessionNotice();
+                    }}
                     autoComplete="current-password"
                     placeholder="输入登录密码"
                     disabled={submitting}

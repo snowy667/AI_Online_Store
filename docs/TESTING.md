@@ -68,7 +68,7 @@ docker compose exec backend pytest -q
 - 最终在**确认属于本项目的命名卷**上执行 `docker compose down -v` 后 `docker compose up -d --build`，四服务全部 healthy，PostgreSQL 无宿主发布端口。
 - 全新卷上：首次种子导入成功、重复导入 `SKIPPED`；`validate_dataset.py` PASS；`smoke.py --confirm-test-db` PASS；缺少确认参数的 `--reset` 返回退出码 2 且不改数据。
 - `docker compose exec -T backend pytest -q --disable-warnings`：**38 passed**。
-- `cd e2e && npm test`（Playwright 1.66.1，系统 Chrome 159）：**11 passed (1.1m)**。
+- `cd e2e && npm test`（Playwright 1.66.1，系统 Chrome 159）：最终 **12 passed (1.2m)**；第 12 条为登录令牌过期后提示、回跳原订单并重新登录继续确认收货的回归用例。
 - `npm run screenshots` 从干净基础种子生成 9 张截图证据至 `docs/screenshots/`，无页面错误。
 - 追踪文件检查：`.env`、`node_modules`、`dist`、Playwright 报告/结果目录均未入 Git。
 

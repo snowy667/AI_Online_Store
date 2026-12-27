@@ -48,7 +48,7 @@ compose.yaml        四服务本地运行环境
 
 - `storefront/`：独立 React 18 + TypeScript + Vite SPA。路由包括 `/login`、`/`、`/products/:id`、`/cart`、`/checkout`、`/orders`、`/orders/:id`、`/after-sales`；公开目录可直接访问，购物车、结算、订单与售后由内存身份守卫保护。
 - `admin/`：独立 React 18 + TypeScript + Vite SPA。路由包括 `/login`、`/products`、`/inventory`、`/orders`、`/after-sales`；SUPPORT 登录后进入订单履约，只显示订单履约与售后导航，直接访问 ADMIN 页面时展示无权限说明。
-- 两个前端都用 React Query 管理服务端状态与请求生命周期，mutation 不自动重试；访问令牌只存于模块内存（不写 localStorage/sessionStorage），刷新即回到登录页，服务端购物车/订单/售后状态不丢失。
+- 两个前端都用 React Query 管理服务端状态与请求生命周期，mutation 不自动重试；访问令牌只存于模块内存（不写 localStorage/sessionStorage），刷新即回到登录页，服务端购物车/订单/售后状态不丢失。令牌过期（401）时清除内存身份，在登录页明确提示原因并保留回跳目标，重新登录后继续原页面操作。
 - 账户无权限、409 状态冲突、网络结果未知分别有明确提示；下单、支付/取消、发货、确认收货、售后审核遇到未知结果只刷新真实状态，不自动重复提交。
 - 两个容器均以 Node 22 构建静态资源，由 Nginx 托管 SPA fallback 与 `/api/` 反向代理（代理去前缀）。商品图和背景纹样全部本地提供，不请求外部素材或字体。
 - Playwright 端到端测试位于 `e2e/`，使用系统 Chrome 通道，直接访问 `localhost:3000/3001/8000`，按验收场景覆盖桌面 1440/1280 与移动 390/360。
