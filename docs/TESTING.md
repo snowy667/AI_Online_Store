@@ -35,3 +35,26 @@ docker compose exec backend pytest -q
 - `git check-ignore .env storefront/node_modules storefront/dist`：均被忽略。
 
 尚未执行：业务接口、应用 pytest、浏览器页面验收与 smoke（将在后续阶段执行）。
+
+### 后端业务主体：认证、目录、库存、购物车、订单、履约、售后（2026-12-27）
+
+实际执行：
+
+- `docker compose build backend && docker compose up -d backend`：镜像构建、迁移 `0001_bootstrap → 0002_domain_schema`、健康检查通过。
+- 种子首次导入：`IMPORTED: base-commerce-v1（用户 12、商品 6、SKU 18、订单 20、售后 0）`；重复导入输出 `SKIPPED` 并保留数据。
+- `python tests/acceptance/validate_dataset.py`：PASS。
+- 全新种子下 `python tests/acceptance/smoke.py --confirm-test-db`：**PASS**（catalog、auth、cart、order、state guards、cross-user isolation、shipping、after-sales、stock、cancellation）。
+- `docker compose exec -T backend pytest -q --disable-warnings --maxfail=5`：**38 passed**。覆盖：
+  - 认证入口角色隔离、统一 401、token 篡改/过期、422 统一错误结构与请求体上限；
+  - 公共目录检索/分类/分页/详情、仅上架可见、后台商品/SKU 管理、历史订单快照不可变；
+  - 库存查询与绝对值调整、非负/严格整数/原因必填、操作者与差额流水；
+  - 购物车非累加、持久化、用户隔离、实时价格、不占库存；
+  - 订单服务端计价、超卖回滚、购物车清理、支付/取消状态机、重复操作 409、并发下单/支付/取消竞争；
+  - 发货唯一物流、跨端可见、确认收货归属与状态校验；
+  - 售后仅签收可申请、一单一售后、审核原因、批准退款并恢复每个 SKU 库存一次、拒绝不变更订单库存、并发审核幂等；
+  - 补充场景 T05-ROLLBACK、T05-STATE、T06-ROLE、T01-IMPORT、T04-REJECT。
+- 重置守卫：`--reset` 缺少 `--confirm-demo-reset` 返回退出码 2 且不修改数据；带确认仅在 demo/test 执行，重置后种子导入成功。
+- 接口面核对：需求包 OpenAPI 的 32 个方法与路径均已在 FastAPI 实现，无缺失或额外路径。
+- 依赖锁与容器 `pip freeze` 对比一致（运行时与测试依赖）。
+
+尚未执行：双端页面与浏览器 E2E 验收（前端业务页面将在下一阶段实现）。
