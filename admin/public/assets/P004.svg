@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360" role="img" aria-labelledby="title">
+  <title id="title">桌面收纳盒 · 白银金色插画</title>
+  <defs>
+    <linearGradient id="bg" x1="36" y1="24" x2="444" y2="336" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fdfefe"/><stop offset=".55" stop-color="#ebf0f4"/><stop offset="1" stop-color="#dae2e9"/>
+    </linearGradient>
+    <linearGradient id="silver" x1="132" y1="160" x2="350" y2="280" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffffff"/><stop offset=".42" stop-color="#e4ebf0"/><stop offset=".72" stop-color="#bbc9d4"/><stop offset="1" stop-color="#f3f6f8"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="130" y1="142" x2="352" y2="250" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f7ebd1"/><stop offset=".5" stop-color="#d1ac63"/><stop offset="1" stop-color="#a97c33"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="360" fill="url(#bg)"/>
+  <g fill="none">
+    <circle cx="240" cy="172" r="146" stroke="#b9924c" stroke-opacity=".46"/>
+    <circle cx="240" cy="172" r="120" stroke="#8198ab" stroke-opacity=".32"/>
+    <circle cx="240" cy="172" r="96" stroke="#b9924c" stroke-opacity=".42" stroke-dasharray="1 8"/>
+    <path d="M240 18v28M240 298v24M84 172h28M368 172h28" stroke="#b9924c" stroke-opacity=".5"/>
+  </g>
+  <g fill="#c19a52">
+    <path d="M391 68l5 11 11 5-11 5-5 11-5-11-11-5 11-5Z" opacity=".65"/>
+    <circle cx="91" cy="218" r="2.2" opacity=".55"/>
+    <circle cx="405" cy="222" r="1.8" opacity=".55"/>
+  </g>
+  <ellipse cx="240" cy="300" rx="112" ry="11" fill="#6f879a" opacity=".15"/>
+  <path d="M132 156 240 104l108 52-108 53Z" fill="#f7f9fb" stroke="#a97c33" stroke-width="1.4"/>
+  <path d="M148 160 240 116l92 44-92 45Z" fill="#dce6ee" opacity=".65"/>
+  <path d="M132 156v112l108 46 108-46V156l-108 53Z" fill="url(#silver)" stroke="#7f96a8" stroke-width="1.6"/>
+  <path d="M240 209v105" stroke="#8fa4b6" stroke-width="1.4"/>
+  <path d="M186 190v108M294 190v108" stroke="#9eb0bf" stroke-opacity=".65" stroke-width="1.1"/>
+  <path d="M132 156 240 104l108 52" fill="none" stroke="url(#gold)" stroke-width="3" stroke-linejoin="round"/>
+  <path d="m240 122 9 12 15 5-15 5-9 13-9-13-15-5 15-5Z" fill="none" stroke="#a97c33" stroke-width="1.3"/>
+  <circle cx="240" cy="144" r="3.5" fill="#c29a52"/>
+  <path d="M138 210h26M316 210h26M138 250h26" stroke="#a97c33" stroke-opacity=".35" stroke-width="1.2"/>
+  <text x="240" y="340" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" letter-spacing="4" fill="#526472">桌面收纳盒 · P004</text>
+</svg>
